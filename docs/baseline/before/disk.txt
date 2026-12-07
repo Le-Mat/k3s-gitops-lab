@@ -1,0 +1,40 @@
+worker1 | CHANGED | rc=0 >>
+NAME               MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                  8:0    0   75G  0 disk 
+├─sda1               8:1    0    1M  0 part 
+├─sda2               8:2    0    2G  0 part /boot
+└─sda3               8:3    0   73G  0 part 
+  ├─almalinux-root 253:0    0   44G  0 lvm  /
+  ├─almalinux-swap 253:1    0  7,5G  0 lvm  [SWAP]
+  └─almalinux-home 253:2    0 21,5G  0 lvm  /home
+sr0                 11:0    1 1024M  0 rom  
+Файловая система           Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/mapper/almalinux-root    44G         4,1G   40G           10% /
+devtmpfs                     3,8G            0  3,8G            0% /dev
+tmpfs                        3,8G            0  3,8G            0% /dev/shm
+tmpfs                        1,5G         9,7M  1,5G            1% /run
+tmpfs                        1,0M            0  1,0M            0% /run/credentials/systemd-journald.service
+/dev/sda2                    2,0G         313M  1,7G           16% /boot
+/dev/mapper/almalinux-home    22G         453M   21G            3% /home
+tmpfs                        1,0M            0  1,0M            0% /run/credentials/getty@tty1.service
+tmpfs                        7,5G          12K  7,5G            1% /var/lib/kubelet/pods/1f460695-71f7-4067-b670-0107c3d0b471/volumes/kubernetes.io~projected/kube-api-access-hplm9
+tmpfs                        7,5G          12K  7,5G            1% /var/lib/kubelet/pods/b207dbe8-4d99-4ccf-922d-a24697d97c1d/volumes/kubernetes.io~projected/kube-api-access-gshlg
+tmpfs                        170M          12K  170M            1% /var/lib/kubelet/pods/1adc2e3a-ddaa-46c0-bc9e-2125176deb29/volumes/kubernetes.io~projected/kube-api-access-pnrhb
+tmpfs                        7,5G          12K  7,5G            1% /var/lib/kubelet/pods/d98924cb-342f-4ca1-a363-c82ba72f6e0d/volumes/kubernetes.io~projected/kube-api-access-s4wpb
+shm                           64M            0   64M            0% /run/k3s/containerd/io.containerd.grpc.v1.cri/sandboxes/79a0bf2502a6236074be6fa47655833f431a638c7e7dcec80f37a83a92387f2a/shm
+shm                           64M            0   64M            0% /run/k3s/containerd/io.containerd.grpc.v1.cri/sandboxes/f2cf103c4c6b7c372bc11bb57eac599c5e6b510790c8783881a0c44c6a68a0c1/shm
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/f2cf103c4c6b7c372bc11bb57eac599c5e6b510790c8783881a0c44c6a68a0c1/rootfs
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/79a0bf2502a6236074be6fa47655833f431a638c7e7dcec80f37a83a92387f2a/rootfs
+shm                           64M            0   64M            0% /run/k3s/containerd/io.containerd.grpc.v1.cri/sandboxes/6db0dc33c4f40c30f616f2dd253f9aaa9de1778bf8ce6fb89232c60e6862f2a4/shm
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/6db0dc33c4f40c30f616f2dd253f9aaa9de1778bf8ce6fb89232c60e6862f2a4/rootfs
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/14696b8e9e2c5fd92a97b42c456c1072dabf4db3fc09da136a26eb1711f0ce67/rootfs
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/128f97cfc5720a7a68cdf99bcde2d8d370cef72712c7633d7da059ef3caa4224/rootfs
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/2ff495572bb68c2a5f02ec9c701fe1a44cc0776e017d9b860bd7d1e04f5051e2/rootfs
+shm                           64M            0   64M            0% /run/k3s/containerd/io.containerd.grpc.v1.cri/sandboxes/b5c25295d85b7b67420f090bc44db9b28392e25fd2f40f9b4505dafecba2fb39/shm
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/b5c25295d85b7b67420f090bc44db9b28392e25fd2f40f9b4505dafecba2fb39/rootfs
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/1a55578c7a4802dbe6ecb2c4dd115cd6795bbc66d55ff5c7577f8d95e0e5ccf3/rootfs
+shm                           64M            0   64M            0% /run/k3s/containerd/io.containerd.grpc.v1.cri/sandboxes/7fb7e9883de33e2a46c54ccd1ace10c65801b24f511dcdafbeba10ff6e8b5db0/shm
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/7fb7e9883de33e2a46c54ccd1ace10c65801b24f511dcdafbeba10ff6e8b5db0/rootfs
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/78ecfd97caceaead5e375d1dc10fbf76c1e5ac69717166bc7453872d0f7a9409/rootfs
+overlay                       44G         4,1G   40G           10% /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/0ba9e91951ef0eca422cde3b96426c3913791807e0ab243f33e89843ed5bba02/rootfs
+tmpfs                        768M         4,0K  768M            1% /run/user/1000

@@ -1,0 +1,50 @@
+---
+- name: Создать конфиг k3s
+  copy:
+    content: |
+      node-ip: {{ k3s_node_ip }}
+      flannel-iface: {{ k3s_flannel_iface }}
+      tls-san:
+        - {{ k3s_node_ip }}
+    dest: /etc/rancher/k3s/config.yaml
+    owner: root
+    group: root
+    mode: '0644'
+  notify: restart k3s
+
+- name: Разрешить трафик из сети pod'ов k3s
+  ansible.posix.firewalld:
+    zone: trusted
+    source: "{{ k3s_pod_cidr }}"
+    state: enabled
+    permanent: true
+    immediate: true
+
+- name: Открыть порт 6443 только для контрол-ноды
+  ansible.posix.firewalld:
+    zone: public
+    state: enabled
+    permanent: true
+    immediate: true
+    rich_rule: 'rule family="ipv4" source address="{{ k3s_control_node_ip }}" port port="6443" protocol="tcp" accept'
+
+- name: Прочитать kubeconfig с воркера
+  slurp:
+    src: /etc/rancher/k3s/k3s.yaml
+  register: kubeconfig_raw
+
+- name: Создать директорию .kube на контрол-ноде
+  file:
+    path: "{{ lookup('env', 'HOME') }}/.kube"
+    state: directory
+    mode: '0700'
+  delegate_to: localhost
+  become: no
+
+- name: Записать kubeconfig на контрол-ноду с адресом ноды
+  copy:
+    content: "{{ kubeconfig_raw.content | b64decode | replace('127.0.0.1', k3s_node_ip) }}"
+    dest: "{{ lookup('env', 'HOME') }}/.kube/config"
+    mode: '0600'
+  delegate_to: localhost
+  become: no

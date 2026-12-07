@@ -1,0 +1,9 @@
+*.retry
+.vault_pass
+vault-pass*
+kubeconfig
+*.kubeconfig
+.venv/
+__pycache__/
+ansible/facts_cache/
+*.swp

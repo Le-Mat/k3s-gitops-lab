@@ -1,0 +1,16 @@
+---
+collections:
+  - name: ansible.posix
+    version: ">=2.2.2"
+  - name: community.general
+    version: ">=14.0.1"
+  - name: community.library_inventory_filtering_v1
+    version: ">=1.1.5"
+
+  - name: Разрешить трафик из сети pod'ов k3s
+    ansible.posix.firewalld:
+      zone: trusted
+      source: "{{ k3s_pod_cidr }}"
+      state: enabled
+      permanent: true
+      immediate: true

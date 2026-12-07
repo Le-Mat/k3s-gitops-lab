@@ -1,0 +1,60 @@
+- name: Убедиться, что sudoers настроен для worker
+  copy:
+    content: "worker ALL=(ALL) NOPASSWD: ALL\n"
+    dest: /etc/sudoers.d/worker
+    owner: root
+    group: root
+    mode: '0440'
+    validate: 'visudo -cf %s'
+
+
+- name: Отключить ненужные сервисы
+  systemd:
+    name: "{{ item }}"
+    state: stopped
+    enabled: no
+  loop:
+    - cockpit.socket
+    - bluetooth.service
+    - iscsi-onboot.service
+    - iscsi-starter.service
+    - iscsid.socket
+    - iscsiuio.socket
+    - multipathd.service
+    - mdmonitor.service
+    - raid-check.timer
+    - libstoragemgmt.service
+    - smartd.service
+    - mcelog.service
+    - udisks2.service
+    - sssd.service
+    - atd.service
+  ignore_errors: yes
+
+- name: Настроить SSH hardening через drop-in конфиг
+  copy:
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+      MaxAuthTries 3
+      LoginGraceTime 30
+      X11Forwarding no
+    dest: /etc/ssh/sshd_config.d/50-hardening.conf
+    owner: root
+    group: root
+    mode: '0644'
+    validate: 'sshd -t -f %s'
+  notify: restart sshd
+
+
+- name: Установить hostname
+  hostname:
+    name: "{{ inventory_hostname }}"
+  notify: restart systemd-hostnamed
+
+- name: Обновить /etc/hosts
+  lineinfile:
+    path: /etc/hosts
+    regexp: '^127\.0\.1\.1'
+    line: "127.0.1.1 {{ inventory_hostname }}"
+    state: present
