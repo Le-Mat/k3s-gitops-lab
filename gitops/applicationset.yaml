@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: boutique
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/Le-Mat/k3s-gitops-lab.git
+        revision: main
+        directories:
+          - path: gitops/overlays/*
+  template:
+    metadata:
+      name: 'boutique-{{path.basename}}'
+    spec:
+      project: lab
+      source:
+        repoURL: https://github.com/Le-Mat/k3s-gitops-lab.git
+        targetRevision: main
+        path: '{{path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'boutique-{{path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
